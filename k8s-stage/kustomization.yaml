@@ -89,3 +89,10 @@ patches:
       - op: replace
         path: /spec/routes/0/match
         value: Host(`translations-stage.e-dani.com`) && PathPrefix(`/translations`)
+      - op: replace
+        path: /metadata/annotations/external-dns.alpha.kubernetes.io~1hostname
+        value: translations-stage.e-dani.com
+      # INFRA-1902: un CNAME al nombre con las cuatro IP de entrada; cuatro A no caben en la zona.
+      - op: replace
+        path: /metadata/annotations/external-dns.alpha.kubernetes.io~1target
+        value: images.openclaw.e-dani.com
