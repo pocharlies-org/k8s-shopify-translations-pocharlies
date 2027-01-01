@@ -16,7 +16,7 @@ labels:
 images:
   - name: shopify-app
     newName: harbor.e-dani.com/homelab/shopify-translation-app
-    digest: sha256:8fff8d015b4f89f6a8c3c45775330627118f057430c1569fc660d509f8f8630c
+    digest: sha256:8263420892fa0952ca70dc7abd721a8e079fe56cc027c1f5b772f3b9b5c95bae
 
 patches:
   - target: { kind: Deployment, name: app }
