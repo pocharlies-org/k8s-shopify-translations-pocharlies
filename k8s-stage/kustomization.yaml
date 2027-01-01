@@ -22,11 +22,10 @@ labels:
       app.kubernetes.io/instance: translations-stage
 
 images:
-  # k8s-20261125-skirm652b: lleva THEMES_PUBLISH y el arranque sin `prisma migrate deploy`
-  # (la base nueva se monta sola con prisma/translation-storage.sql).
+  # k8s-20270101-skirm831: el gate rechaza el marcador `__KEEP_` y la imagen ya no lleva npm.
   - name: shopify-app
     newName: harbor.e-dani.com/homelab/shopify-translation-app
-    digest: sha256:737a29d5948651e1756696b694d4bfb2dcb7bce6d516f5a153b653b3c068b154
+    digest: sha256:8263420892fa0952ca70dc7abd721a8e079fe56cc027c1f5b772f3b9b5c95bae
 
 patches:
   - target: { kind: Deployment, name: app }
